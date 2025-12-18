@@ -430,7 +430,8 @@ export function Trend() {
   const loadPlatformData = useCallback(
     async (platformId: PlatformId, force = false) => {
       const snsType = PLATFORM_TYPE_MAP[platformId].snsType;
-      if (!force && platformTrends[snsType]?.length) {
+      // null이 아니면 이미 로드된 것으로 간주 (빈 배열도 포함하여 무한 루프 방지)
+      if (!force && platformTrends[snsType] !== null) {
         return;
       }
 
@@ -465,7 +466,7 @@ export function Trend() {
         }));
       }
     },
-    [platformTrends]
+    [] // 빈 배열로 변경하여 무한 루프 방지
   );
 
   useEffect(() => {
